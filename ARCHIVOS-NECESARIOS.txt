@@ -1,0 +1,113 @@
+═══════════════════════════════════════════════════════════
+  ARCHIVOS QUE DEBES SUBIR A GITHUB
+═══════════════════════════════════════════════════════════
+
+✅ OBLIGATORIOS (sin estos NO compilará):
+
+📁 .github/
+   └── 📁 workflows/
+       └── 📄 build.yml                    ← ¡MUY IMPORTANTE!
+
+📁 app/
+   ├── 📄 build.gradle                     ← IMPORTANTE
+   └── 📁 src/
+       └── 📁 main/
+           ├── 📄 AndroidManifest.xml
+           ├── 📁 assets/
+           │   ├── 📄 sounds.js
+           │   ├── 📄 game-common.js
+           │   ├── 📄 index.html
+           │   └── 📁 levels/
+           │       ├── 📄 nivel1.html
+           │       ├── 📄 nivel2.html
+           │       ├── 📄 nivel3.html
+           │       ├── 📄 nivel4.html
+           │       └── 📄 nivel5.html
+           ├── 📁 java/
+           │   └── 📁 com/marygame/app/
+           │       └── 📄 MainActivity.java
+           └── 📁 res/
+               └── (todos los archivos)
+
+📁 gradle/
+   └── 📁 wrapper/
+       └── 📄 gradle-wrapper.properties    ← IMPORTANTE
+
+📄 build.gradle                             ← IMPORTANTE
+📄 settings.gradle                          ← IMPORTANTE
+📄 .gitignore                               ← IMPORTANTE
+
+═══════════════════════════════════════════════════════════
+
+❌ NO SUBAS ESTOS (se generan automáticamente):
+
+📄 gradlew
+📄 gradlew.bat
+📄 gradle-wrapper.jar
+📁 build/
+📄 *.apk
+📄 *.zip
+📁 .gradle/
+📁 .idea/
+
+═══════════════════════════════════════════════════════════
+
+🔑 ARCHIVO CLAVE PARA GITHUB ACTIONS:
+
+Ruta: .github/workflows/build.yml
+
+Este archivo DEBE existir para que aparezca el botón "Run workflow"
+
+Contenido mínimo:
+───────────────────────────────────────────────────────────
+name: Build APK
+
+on:
+  workflow_dispatch:    ← Esta línea hace que aparezca el botón
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+      - name: Build
+        run: ./gradlew assembleDebug
+───────────────────────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════
+
+📋 CHECKLIST ANTES DE SUBIR:
+
+□ Archivo .github/workflows/build.yml existe
+□ Carpeta app/ completa
+□ Archivo build.gradle en la raíz
+□ Archivo settings.gradle en la raíz
+□ Carpeta gradle/wrapper/ con gradle-wrapper.properties
+□ Archivo .gitignore existe
+
+═══════════════════════════════════════════════════════════
+
+🚀 DESPUÉS DE SUBIR:
+
+1. Ve a tu repositorio en GitHub
+2. Click en la pestaña "Actions"
+3. Deberías ver "Build APK" en la lista
+4. Click en "Build APK"
+5. Click en "Run workflow" (botón azul/verde)
+6. Espera 5-10 minutos
+7. Descarga el APK de "Artifacts"
+
+═══════════════════════════════════════════════════════════
+
+❓ SI NO VES "RUN WORKFLOW":
+
+1. Verifica que .github/workflows/build.yml esté en el repo
+2. Verifica que tenga "workflow_dispatch:" en la sección "on:"
+3. Refresca la página
+4. Haz un commit vacío para forzar detección
+
+═══════════════════════════════════════════════════════════
